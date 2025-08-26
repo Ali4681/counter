@@ -1,43 +1,64 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { Platform } from 'react-native';
-
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { IconSymbol } from "@/components/ui/IconSymbol";
+import { Tabs, useRouter } from "expo-router";
+import React from "react";
+import { Text, TouchableOpacity } from "react-native";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    // clear auth state if needed
+    router.replace("./(auth)"); // navigate to login/auth page
+  };
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
-      }}>
+        headerStyle: {
+          backgroundColor: "#26a69a",
+        },
+        headerTintColor: "#fff",
+        headerTitleStyle: {
+          fontWeight: "bold",
+        },
+      }}
+    >
+      {/* Home screen with tab bar visible */}
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
+          // tabBarButton: () => null, 
+          // tabBarStyle: { display: "none" }, 
+          tabBarIcon: ({ color, size }) => (
+            <IconSymbol name="house.fill" color={color} size={size} />
+          ),
+          headerRight: () => (
+            <TouchableOpacity
+              onPress={handleLogout}
+              style={{ marginRight: 15, padding: 5 }}
+            >
+              <Text style={{ color: "#fff", fontWeight: "bold" }}>Logout</Text>
+            </TouchableOpacity>
+          ),
         }}
       />
+
+      {/* Ali screen with tab bar hidden */}
       <Tabs.Screen
-        name="explore"
+        name="ali"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Ali",
+          // tabBarButton: () => null, 
+          // tabBarStyle: { display: "none" }, 
+          headerRight: () => (
+            <TouchableOpacity
+              onPress={handleLogout}
+              style={{ marginRight: 15, padding: 5 }}
+            >
+              <Text style={{ color: "#fff", fontWeight: "bold" }}>Logout</Text>
+            </TouchableOpacity>
+          ),
         }}
       />
     </Tabs>
